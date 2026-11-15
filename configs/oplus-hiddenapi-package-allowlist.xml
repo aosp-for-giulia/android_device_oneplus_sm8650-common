@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- Melody accesses OplusBuild.VERSION.SDK_VERSION from oplus-fwk at startup. -->
+    <hidden-api-whitelisted-app package="com.oplus.melody" />
+</config>
