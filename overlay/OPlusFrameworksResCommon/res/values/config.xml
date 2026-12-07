@@ -141,4 +141,8 @@
 
     <!-- Whether to enable fp unlock when screen turns off on udfps devices -->
     <bool name="config_screen_off_udfps_enabled">true</bool>
+
+    <!-- OnePlus oplus_chg_gki reports battery/current_now in mA with positive values
+         during discharge and negative values during charging. -->
+    <integer name="config_powerInsightCurrentDivisor">-1</integer>
 </resources>
