@@ -187,6 +187,12 @@ fallback_setting()
         done
 }
 
+# The Oplus charger HAL runs as system and writes its BCC limit to this node.
+bcc_current=/sys/class/oplus_chg/battery/bcc_current
+if [ -f "$bcc_current" ]; then
+	/vendor/bin/chown system "$bcc_current"
+fi
+
 configure_memory_parameters
 
 if [ -f /sys/devices/soc0/soc_id ]; then
