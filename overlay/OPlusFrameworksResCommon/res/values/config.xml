@@ -145,4 +145,7 @@
     <!-- OnePlus oplus_chg_gki reports battery/current_now in mA with positive values
          during discharge and negative values during charging. -->
     <integer name="config_powerInsightCurrentDivisor">-1</integer>
+
+    <!-- CPU temperature sensor path for ThemeUtils.getCPUTemp() -->
+    <string name="config_cpu_temp_path" translatable="false">/sys/class/thermal/thermal_zone10/temp</string>
 </resources>
