@@ -14,11 +14,11 @@ get_num_logical_cores_in_physical_cluster()
 	else
 		physical_cluster="physical_package_id"
 	fi
-	for i in `ls -d /sys/devices/system/cpu/cpufreq/policy[0-9]*`
+	for i in /sys/devices/system/cpu/cpufreq/policy[0-9]*
 	do
 		if [ -e $i ] ; then
 			num_cores=$(cat $i/related_cpus | wc -w)
-			first_cpu=$(echo "$i" | sed 's/[^0-9]*//g')
+			first_cpu=${i##*policy}
 			cluster_id=$(cat /sys/devices/system/cpu/cpu$first_cpu/topology/$physical_cluster)
 			logical_cores[cluster_id]=$num_cores
 		fi
@@ -28,7 +28,7 @@ get_num_logical_cores_in_physical_cluster()
 	physical_cluster_count=$1
 	while [[ $j -lt $physical_cluster_count ]]; do
 		cpu_topology+=${logical_cores[$j]}
-		if [ $j -lt $physical_cluster_count-1 ]; then
+		if [ "$j" -lt "$((physical_cluster_count - 1))" ]; then
 			cpu_topology+="_"
 		fi
 		j=$((j+1))

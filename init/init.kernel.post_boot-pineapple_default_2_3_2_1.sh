@@ -104,8 +104,8 @@ if [ -d /proc/sys/walt ]; then
 	# Setting b.L scheduler parameters
 	echo 95 95 95 > /proc/sys/walt/sched_upmigrate
 	echo 85 85 85 > /proc/sys/walt/sched_downmigrate
-	echo 80 > /proc/sys/walt/sched_group_downmigrate
-	echo 90 > /proc/sys/walt/sched_group_upmigrate
+	echo 400 > /proc/sys/walt/sched_group_upmigrate
+	echo 380 > /proc/sys/walt/sched_group_downmigrate
 	echo 1 > /proc/sys/walt/sched_walt_rotate_big_tasks
 	echo 400000000 > /proc/sys/walt/sched_coloc_downmigrate_ns
 	echo 16000000 16000000 16000000 16000000 16000000 16000000 16000000 5000000 > /proc/sys/walt/sched_coloc_busy_hyst_cpu_ns
@@ -117,20 +117,21 @@ if [ -d /proc/sys/walt ]; then
 	echo 40 > /proc/sys/walt/sched_cluster_util_thres_pct
 	echo 30 > /proc/sys/walt/sched_idle_enough
 	echo 10 > /proc/sys/walt/sched_ed_boost
+	echo 1000 > /proc/sys/walt/sched_min_task_util_for_colocation
 
 	#Set early upmigrate tunables
 	freq_to_migrate=1248000
 	silver_fmax=`cat /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq`
 	silver_early_upmigrate=`expr 1024 \* $silver_fmax / $freq_to_migrate`
 	silver_early_downmigrate=`expr \( 1024 \* $silver_fmax \) / \( \( \( 10 \* $freq_to_migrate \) - $silver_fmax \) \/ 10 \)`
-	sched_upmigrate=`cat /proc/sys/walt/sched_upmigrate`
-	sched_downmigrate=`cat /proc/sys/walt/sched_downmigrate`
-	sched_upmigrate=${sched_upmigrate:0:2}
-	sched_downmigrate=${sched_downmigrate:0:2}
-	gold_early_upmigrate=`expr \( 1024 \* 100 \) \/ $sched_upmigrate`
-	gold_early_downmigrate=`expr \( 1024 \* 100 \) \/ $sched_downmigrate`
-	echo $silver_early_downmigrate $gold_early_downmigrate $gold_early_downmigrate > /proc/sys/walt/sched_early_downmigrate
-	echo $silver_early_upmigrate $gold_early_upmigrate $gold_early_upmigrate > /proc/sys/walt/sched_early_upmigrate
+	read -r _ gold_up tit_up < /proc/sys/walt/sched_upmigrate
+	read -r _ gold_down tit_down < /proc/sys/walt/sched_downmigrate
+	gold_early_upmigrate=`expr \( 1024 \* 100 \) \/ $gold_up`
+	gold_early_downmigrate=`expr \( 1024 \* 100 \) \/ $gold_down`
+	tit_early_upmigrate=`expr \( 1024 \* 100 \) \/ $tit_up`
+	tit_early_downmigrate=`expr \( 1024 \* 100 \) \/ $tit_down`
+	echo $silver_early_downmigrate $gold_early_downmigrate $tit_early_downmigrate > /proc/sys/walt/sched_early_downmigrate
+	echo $silver_early_upmigrate $gold_early_upmigrate $tit_early_upmigrate > /proc/sys/walt/sched_early_upmigrate
 
 	# Enable Gold CPUs for pipeline
 	echo 28 > /proc/sys/walt/sched_pipeline_cpus
@@ -145,13 +146,9 @@ if [ -d /proc/sys/walt ]; then
 	# Turn off scheduler boost at the end
 	echo 0 > /proc/sys/walt/sched_boost
 
-	# configure input boost settings
-	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
-		echo 1440000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-	else
-		echo 1248000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
-	fi
-	echo 100 > /proc/sys/walt/input_boost/input_boost_ms
+	# Disable kernel input boost so PowerHAL owns touch boosts cleanly
+	echo 0 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
+	echo 0 > /proc/sys/walt/input_boost/input_boost_ms
 
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy2/scaling_governor
@@ -159,23 +156,23 @@ if [ -d /proc/sys/walt ]; then
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy7/scaling_governor
 
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy2/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy2/walt/up_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy2/walt/up_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy5/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy5/walt/up_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy5/walt/up_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us
+	echo 2000 > /sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us
 
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy2/walt/pl
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy5/walt/pl
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy7/walt/pl
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy2/walt/pl
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy5/walt/pl
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/pl
 
 	echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 	echo 844800 > /sys/devices/system/cpu/cpufreq/policy2/walt/rtg_boost_freq
 	echo 844800 > /sys/devices/system/cpu/cpufreq/policy5/walt/rtg_boost_freq
-	echo 902400 > /sys/devices/system/cpu/cpufreq/policy7/walt/rtg_boost_freq
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy7/walt/rtg_boost_freq
 
 	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
 		echo 1344000 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
@@ -196,24 +193,18 @@ else
 	echo 1 > /proc/sys/kernel/sched_pelt_multiplier
 fi
 
-if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
-	echo 556800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-	echo 576000 > /sys/devices/system/cpu/cpufreq/policy2/scaling_min_freq
-	echo 576000 > /sys/devices/system/cpu/cpufreq/policy5/scaling_min_freq
-	echo 729600 > /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
-else
-	echo 556800 > /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
-	echo 614400 > /sys/devices/system/cpu/cpufreq/policy2/scaling_min_freq
-	echo 499200 > /sys/devices/system/cpu/cpufreq/policy5/scaling_min_freq
-	echo 672000 > /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
-fi
+# Start each cluster at its true minimum OPP so PowerHAL and Parts can use the full frequency range.
+for policy in 0 2 5 7; do
+	min_path="/sys/devices/system/cpu/cpufreq/policy${policy}/cpuinfo_min_freq"
+	[ -r "$min_path" ] && cat "$min_path" > "/sys/devices/system/cpu/cpufreq/policy${policy}/scaling_min_freq"
+done
 
 # Reset the RT boost, which is 1024 (max) by default.
 echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
-echo 0-1 5-6 > /dev/cpuset/background/cpus
-echo 0-1 5-6 > /dev/cpuset/system-background/cpus
+echo 0-1 > /dev/cpuset/background/cpus
+echo 0-1,5-6 > /dev/cpuset/system-background/cpus
 
 
 # configure bus-dcvs
@@ -347,6 +338,16 @@ case "$console_config" in
 		echo "Enable console config to $console_config"
 	;;
 esac
+
+# msm_performance needs all CPUs online when it creates its QoS requests.
+# Set default idle CPU floors here so PowerHAL keeps scaling_min_freq at
+# cpuinfo_min_freq and OnePlus Parts can still select the full range.
+if [ "$rev" = "1.0" ] || [ "$rev" = "1.1" ]; then
+	echo "0:556800 1:556800 2:576000 3:576000 4:576000 5:576000 6:576000 7:729600" > /sys/kernel/msm_performance/parameters/cpu_min_freq
+else
+	echo "0:556800 1:556800 2:614400 3:614400 4:614400 5:499200 6:499200 7:672000" > /sys/kernel/msm_performance/parameters/cpu_min_freq
+fi
+echo "0:4294967295 2:4294967295 5:4294967295 7:4294967295" > /sys/kernel/msm_performance/parameters/cpu_max_freq
 
 # Lower UFS/dm read-ahead to 128 KB for lower random I/O latency
 for ra in /sys/block/dm-*/queue/read_ahead_kb /sys/block/sd*/queue/read_ahead_kb; do
