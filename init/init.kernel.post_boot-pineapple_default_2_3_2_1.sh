@@ -348,4 +348,13 @@ case "$console_config" in
 	;;
 esac
 
+# Lower UFS/dm read-ahead to 128 KB for lower random I/O latency
+for ra in /sys/block/dm-*/queue/read_ahead_kb /sys/block/sd*/queue/read_ahead_kb; do
+	[ -w "$ra" ] || continue
+	blkdir="${ra%/queue/read_ahead_kb}"
+	if [ -r "$blkdir/removable" ] && [ "$(cat "$blkdir/removable" 2>/dev/null)" = "0" ]; then
+		echo 128 > "$ra"
+	fi
+done
+
 setprop vendor.post_boot.parsed 1
