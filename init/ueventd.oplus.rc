@@ -13,6 +13,7 @@ subsystem adf
 /sys/class/oplus_chg/*  mmi_charging_enable    0660    system  system
 
 # Display
+/dev/aa577_te                                  0400    system        system
 firmware_directories /mnt/vendor/persist/display/
 
 # Memory
