@@ -8,6 +8,13 @@
          autodetected from the Configuration. -->
     <bool name="config_showNavigationBar">true</bool>
 
+    <!-- Keep the bounds aligned with the framework's two-pixel shift step. -->
+    <integer name="config_burnInProtectionMinHorizontalOffset">-12</integer>
+    <integer name="config_burnInProtectionMaxHorizontalOffset">12</integer>
+    <integer name="config_burnInProtectionMinVerticalOffset">-12</integer>
+    <integer name="config_burnInProtectionMaxVerticalOffset">12</integer>
+    <integer name="config_burnInProtectionMaxRadius">-1</integer>
+
     <!-- Power Management: Specifies whether to decouple the auto-suspend state of the
          device from the display on/off state.
 
