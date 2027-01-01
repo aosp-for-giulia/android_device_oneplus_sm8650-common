@@ -1140,6 +1140,21 @@
       "Value": "INSTALL"
     },
     {
+      "PowerHint": "LOW_POWER",
+      "Type": "EndHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "INTERACTION_FLOORS"
+    },
+    {
       "PowerHint": "DISPLAY_INACTIVE",
       "Node": "CPULittleClusterMaxFreq",
       "Duration": 0,
@@ -1353,6 +1368,11 @@
       "PowerHint": "DISPLAY_INACTIVE",
       "Type": "MaskHint",
       "Value": "IME_OPEN"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "MaskHint",
+      "Value": "INSTALL"
     },
     {
       "PowerHint": "DEVICE_IDLE",
@@ -1582,6 +1602,11 @@
       "Value": "IME_OPEN"
     },
     {
+      "PowerHint": "DEVICE_IDLE",
+      "Type": "MaskHint",
+      "Value": "INSTALL"
+    },
+    {
       "PowerHint": "INTERACTIVE",
       "Node": "Dex2oatThreads",
       "Duration": 0,
@@ -1637,24 +1662,6 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPULittleClusterPl",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUMidClusterPl",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "CPUBigClusterPl",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "INTERACTION",
       "Type": "DoHint",
       "Value": "INTERACTION_FLOORS"
     },
@@ -1668,7 +1675,7 @@
       "PowerHint": "INTERACTION_FLOORS",
       "Node": "CPUMidClusterMinFreq",
       "Duration": 100,
-      "Value": "1612800"
+      "Value": "1497600"
     },
     {
       "PowerHint": "INTERACTION_FLOORS",
@@ -1698,7 +1705,7 @@
       "PowerHint": "INTERACTION_FLOORS",
       "Node": "UclampTAMin",
       "Duration": 100,
-      "Value": "25"
+      "Value": "15"
     },
     {
       "PowerHint": "INTERACTION_FLOORS",
@@ -1762,217 +1769,217 @@
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1574400"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUMidClusterMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1920000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1920000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUPrimeClusterMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "2112000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPULittleClusterUpRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUMidClusterUpRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUBigClusterUpRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUPrimeClusterUpRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPULittleClusterDownRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUMidClusterDownRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUBigClusterDownRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUPrimeClusterDownRateLimit",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPULittleClusterPl",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUMidClusterPl",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUBigClusterPl",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUPrimeClusterPl",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPULittleClusterBoost",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUMidClusterBoost",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUBigClusterBoost",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUPrimeClusterBoost",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "UclampTAMin",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "50"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "UclampTALatency",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "UclampFGMin",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "UclampFGLatency",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "WaltBusyHystNs",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "10000000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "WaltBusyHystEnableCpus",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "255"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "WaltMinTaskUtilBoost",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "WaltMinTaskUtilColocation",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "WaltMinTaskUtilUclamp",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "GPUMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "366000000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "GPUIdleTimer",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "CPUBWMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "2736000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "LLCCBWMinFreq",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "806000"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "LLCCBWHystTriggerCount",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "1"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "LLCCBWHistMemory",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH_FLOORS",
       "Node": "LLCCBWHystLength",
-      "Duration": 1500,
+      "Duration": 1000,
       "Value": "20"
     },
     {
@@ -2211,19 +2218,13 @@
       "PowerHint": "FLING_FLOORS",
       "Node": "CPUMidClusterMinFreq",
       "Duration": 250,
-      "Value": "1612800"
+      "Value": "1497600"
     },
     {
       "PowerHint": "FLING_FLOORS",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 250,
       "Value": "844800"
-    },
-    {
-      "PowerHint": "FLING_FLOORS",
-      "Node": "CPUPrimeClusterMinFreq",
-      "Duration": 250,
-      "Value": "1593600"
     },
     {
       "PowerHint": "FLING_FLOORS",
@@ -2417,24 +2418,6 @@
     },
     {
       "PowerHint": "INSTALL_FLOORS",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 4000,
-      "Value": "1574400"
-    },
-    {
-      "PowerHint": "INSTALL_FLOORS",
-      "Node": "CPUMidClusterMinFreq",
-      "Duration": 4000,
-      "Value": "1920000"
-    },
-    {
-      "PowerHint": "INSTALL_FLOORS",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 4000,
-      "Value": "1920000"
-    },
-    {
-      "PowerHint": "INSTALL_FLOORS",
       "Node": "UclampFGMin",
       "Duration": 4000,
       "Value": "20"
@@ -2470,12 +2453,6 @@
       "Value": "EXPENSIVE_RENDERING"
     },
     {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "310000000"
-    },
-    {
       "PowerHint": "GAME",
       "Node": "CPULittleClusterDownRateLimit",
       "Duration": 0,
@@ -2492,36 +2469,6 @@
       "Node": "CPUBigClusterDownRateLimit",
       "Duration": 0,
       "Value": "10000"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUMidClusterUpRateLimit",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUBigClusterUpRateLimit",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPULittleClusterPl",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUMidClusterPl",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "CPUBigClusterPl",
-      "Duration": 0,
-      "Value": "1"
     },
     {
       "PowerHint": "GAME",
@@ -2549,38 +2496,23 @@
     },
     {
       "PowerHint": "GAME",
-      "Node": "GPUMinFreq",
-      "Duration": 0,
-      "Value": "310000000"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "GPUIdleTimer",
-      "Duration": 0,
-      "Value": "10000"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "LLCCBWHystTriggerCount",
-      "Duration": 0,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "LLCCBWHistMemory",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "GAME",
-      "Node": "LLCCBWHystLength",
-      "Duration": 0,
-      "Value": "20"
-    },
-    {
-      "PowerHint": "GAME",
       "Type": "DoHint",
       "Value": "GAME_LOADING"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "EndHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "MaskHint",
+      "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "GAME",
+      "Type": "MaskHint",
+      "Value": "INTERACTION_FLOORS"
     },
     {
       "PowerHint": "GAME_LOADING",
@@ -2770,10 +2702,10 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 120,
+      "UclampMin_Init": 0,
       "UclampMin_LoadUp": 256,
-      "UclampMin_LoadReset": 384,
-      "UclampMin_High": 640,
+      "UclampMin_LoadReset": 256,
+      "UclampMin_High": 384,
       "UclampMin_Low": 0,
       "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,

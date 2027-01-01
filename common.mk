@@ -356,7 +356,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.powerhal.interaction.offset=100
 
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
-    debug.hwui.target_cpu_time_percent=30 \
     debug.hwui.use_hint_manager=true \
     debug.sf.enable_adpf_cpu_hint=true
 
